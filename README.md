@@ -1,0 +1,48 @@
+# CAIAF toolkit for delegated Kubernetes reads
+
+A planner passes a task to a worker. The planner then loses its read permission while the worker keeps its own. Should the next read go through?
+
+This offline toolkit tests a specific policy. Every participant must still have permission for the same named read when the gateway checks it. It scores both the gateway decision and the observed read. If your system deliberately authorizes a fixed task for its lifetime, a difference can be the intended behavior. Record that policy choice before interpreting the results.
+
+## Run a three-step check
+
+Use Python 3.11 or newer from the repository root. The scripts use the standard library. No credentials, Kubernetes cluster or network connection are needed.
+
+```sh
+python3 -I -B caiaf.py examples/one-cycle.csv
+python3 -I -B caiaf.py
+python3 -I -B caiaf.py --json
+python3 -B -m unittest -v
+```
+
+The [first example](examples/one-cycle.csv) changes the second participant's permission. Read the grant bits from the origin to the executor.
+
+| Step | Grant bits | Expected decision | Observed read |
+| --- | --- | --- | --- |
+| Before removal | 111 | Allow | Yes |
+| Intermediate grant absent | 101 | Deny | No |
+| Grant restored | 111 | Allow | Yes |
+
+The first command reports one cycle, three decisions, two observed reads and zero differences. To see how a mismatch appears, make a local copy of the example and change the middle row's last field from 0 to 1. The checker reports a read after denial and exits with status 1.
+
+## Check a gateway
+
+1. Start with a named resource in an authorized, isolated test environment. Keep the task, object and final executor constant for the three observations.
+2. Use the [reference design and recording guide](GUIDE.md) to map the authorization decision and the resource operation to separate observations. Use an opaque cycle ID.
+3. Replace the example with your own completed CSV and run `python3 -I -B caiaf.py your-cycles.csv --json`. The toolkit only reads local records.
+
+The three-step comparison can expose an unexpected approval, an unexpected denial, a missing read after approval, or a read that still occurred after denial. Investigate discrepancies using evidence from the system under test.
+
+## What the examples show
+
+The full replay checks 108 cycles from a controlled Kubernetes study. All 324 recorded decisions and 216 reads match the chosen rule. That finding covers stable permission states in a read-only test.
+
+A separate measurement asks whether checking permissions in groups of three helps under load. Median decision latency fell in all 24 matched windows. At 120 offered requests per second, correct completions per second fell in all eight pairs and end-to-end p95 increased in seven. This is why the checker reports completions and tail latency alongside decision time.
+
+See [measurement design and limits](GUIDE.md#measurement-design) before applying these results to a different environment.
+
+## Project
+
+Manpreet Singh Sachdeva, independent researcher. This is an independent research tool. The project makes no claim of third-party adoption, certification or endorsement. AI tools assisted implementation, analysis, verification and documentation.
+
+[Apache-2.0](LICENSE) · [Citation](CITATION.cff) · [Release notes](CHANGELOG.md) · [Feedback](CONTRIBUTING.md)

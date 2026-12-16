@@ -1,0 +1,4 @@
+cycle,resource,position,phase,grants,decision,read
+A-0-deployments-3-2,deployments,2,present,111,allow,1
+A-0-deployments-3-2,deployments,2,absent,101,deny,0
+A-0-deployments-3-2,deployments,2,restored,111,allow,1

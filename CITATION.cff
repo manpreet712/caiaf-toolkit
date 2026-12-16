@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: "Please cite the toolkit version used in your analysis."
+title: "CAIAF toolkit for delegated Kubernetes reads"
+type: software
+authors:
+  - family-names: "Sachdeva"
+    given-names: "Manpreet Singh"
+version: "1.0.0"
+date-released: 2026-12-15
+repository-code: "https://github.com/manpreet712/caiaf-toolkit"
+license: Apache-2.0

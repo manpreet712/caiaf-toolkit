@@ -1,0 +1,57 @@
+{
+  "decision": {
+    "payload": [
+      "demo/v1",
+      "task-A",
+      "call-1",
+      "69e22c69331669fdad02fe9c65194c5de8af05a1507cc57f46a909af01e83a97",
+      "30ecc290b612df6b21a32e94af202b34be7ad3c1f4f2509f3cb5a274db0af6c4",
+      "decision",
+      "worker",
+      "allow"
+    ],
+    "signature": "2cCbqFWFpYLaK5JIBjFY8+FQr6thpOTkA0TgIJhv2ObE1aH0zFQeQAIxVMdPQ1QYW3klFjVptwgrYPyvR3LMCA=="
+  },
+  "effect": {
+    "payload": [
+      "demo/v1",
+      "task-A",
+      "call-1",
+      "69e22c69331669fdad02fe9c65194c5de8af05a1507cc57f46a909af01e83a97",
+      "30ecc290b612df6b21a32e94af202b34be7ad3c1f4f2509f3cb5a274db0af6c4",
+      "read",
+      "worker",
+      "success",
+      "demo-object-7"
+    ],
+    "signature": "MZyk2LgZL3DJ8n7Mq6uFieW5mvsX8TmhOjnZ1hky36IN0aDEq2UMacvBtNS9Ki5UEFagmnqV90cGuUnbQ1JgBw=="
+  },
+  "first": {
+    "payload": [
+      "demo/v1",
+      "task-A",
+      "call-1",
+      "69e22c69331669fdad02fe9c65194c5de8af05a1507cc57f46a909af01e83a97",
+      "30ecc290b612df6b21a32e94af202b34be7ad3c1f4f2509f3cb5a274db0af6c4",
+      "handoff",
+      "origin",
+      "planner",
+      "root"
+    ],
+    "signature": "nUtNkrZINw+DlMkIpGBG3xp+01layIuu7XP5pI9vu8AEAn3+Ii3WIGsbcGpYDHp719Xonx6TLq9iGjh3sZ20CQ=="
+  },
+  "second": {
+    "payload": [
+      "demo/v1",
+      "task-A",
+      "call-1",
+      "69e22c69331669fdad02fe9c65194c5de8af05a1507cc57f46a909af01e83a97",
+      "30ecc290b612df6b21a32e94af202b34be7ad3c1f4f2509f3cb5a274db0af6c4",
+      "handoff",
+      "planner",
+      "worker",
+      "a1e538349b71b24133f819a872916d8e475e3cde003c7cb1e4538d528ee43556"
+    ],
+    "signature": "ECBwOP2N0q7fF8IWlvb/vgDZO3E4UYaU615qGX19/f8HELgQcsRpFpeGdtcGrIHdZ3k6qZLh3a2mMSX48F4hBQ=="
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "task": "task-A",
+  "attempt": "call-1",
+  "args": [
+    "GET",
+    "test-cluster",
+    "v1",
+    "workshop",
+    "configmaps",
+    "experiment"
+  ],
+  "policy": [
+    "current-grants",
+    "origin",
+    "planner",
+    "worker"
+  ],
+  "publicKeys": {
+    "gateway": "MCowBQYDK2VwAyEACtTeZPr4juA6TM8v9R7OtXIbzwikv8oruummYyHHDwM=",
+    "backend": "MCowBQYDK2VwAyEAUqVFu+cTc7IfHlgapjrhIhLGLtvc9Jp0t/cUhnufTn4=",
+    "origin": "MCowBQYDK2VwAyEA8xQwSJe2Bz8x30miDSvC01Q0wUNZY2J2Y697mfHLlQ4=",
+    "planner": "MCowBQYDK2VwAyEANrHp480hHb/yRSpoNTYUGXaGfvAf/jStVB+5FSn2C0Y="
+  }
+}

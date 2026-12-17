@@ -25,6 +25,10 @@ The [first example](examples/one-cycle.csv) changes the second participant's per
 
 The first command reports one cycle, three decisions, two observed reads and zero differences. To see how a mismatch appears, make a local copy of the example and change the middle row's last field from 0 to 1. The checker reports a read after denial and exits with status 1.
 
+## Verify a signed read offline
+
+Which claims can you still verify if a handoff receipt or a backend record goes missing? The optional [signed handoff example](examples/r3/README.md) checks the gateway decision, observed read and delegation history separately. Run `node examples/r3/check.mjs` with Node.js 22 or 24. The Python checks above run independently.
+
 ## Check a gateway
 
 1. Start with a named resource in an authorized, isolated test environment. Keep the task, object and final executor constant for the three observations.

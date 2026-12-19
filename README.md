@@ -54,6 +54,8 @@ python3 -B join_records.py examples/join/plan.csv examples/join/gateway.csv exam
 
 Both commands check two planned cycles. Missing or unknown outcomes prevent a pass. Use `--junit` with a new XML path for CI. The adapter emits aggregate counts and keeps the joined records in memory.
 
+See the [security policy](SECURITY.md) for handling authorization records in CI and reporting a concern privately.
+
 ## Install from source
 
 From the repository root with Python 3.11 or later in a virtual environment, run

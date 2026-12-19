@@ -8,6 +8,19 @@ In the lab, compare two synthetic permission changes. A gateway denial appears i
 
 This offline toolkit tests a specific policy. Every participant must still have permission for the same named read when the gateway checks it. It scores both the gateway decision and the observed read. If your system deliberately authorizes a fixed task for its lifetime, a difference can be the intended behavior. Record that policy choice before interpreting the results.
 
+## Try the GitHub Action
+
+[CAIAF Delegated Read Review](https://github.com/marketplace/actions/caiaf-delegated-read-review) compares a plan with separate gateway and backend summaries. Try this pinned step in a Linux job with `permissions: {}`. The bundled cases need no checkout, credentials or cluster.
+
+```yaml
+- name: Review two synthetic cycles
+  uses: manpreet712/caiaf-action@6e16ae9b1c5a338d7a6e1221a6e7224c3ddd1759 # v1.0.0
+  with:
+    demo: complete
+```
+
+Both cycles match. Change `demo` to `gap` to see how an unknown backend outcome prevents a pass. For a private review, replace `demo` with the three workspace paths `plan`, `gateway` and `backend`.
+
 ## Try the installed adapter
 
 In a virtual environment with Python 3.11 or newer, install the release wheel directly from GitHub. These commands run synthetic comparisons without a checkout.

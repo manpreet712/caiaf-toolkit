@@ -2,6 +2,10 @@
 
 A planner passes a task to a worker. The planner then loses its read permission while the worker keeps its own. Should the next read go through?
 
+**[Try the five-minute lab on Killercoda](https://killercoda.com/manpreet712/scenario/delegated-reads)** · [Run the lab offline](https://github.com/manpreet712/deadline-warning-audit-toolkit/tree/killercoda/delegated-reads) · [Share trial feedback](https://github.com/manpreet712/caiaf-toolkit/issues/new?template=trial.yml)
+
+In the lab, compare two synthetic permission changes. A gateway denial appears in both. Decide what the backend evidence lets you confirm.
+
 This offline toolkit tests a specific policy. Every participant must still have permission for the same named read when the gateway checks it. It scores both the gateway decision and the observed read. If your system deliberately authorizes a fixed task for its lifetime, a difference can be the intended behavior. Record that policy choice before interpreting the results.
 
 ## Run a three-step check
@@ -45,8 +49,14 @@ A separate measurement asks whether checking permissions in groups of three help
 
 See [measurement design and limits](GUIDE.md#measurement-design) before applying these results to a different environment.
 
+## Share a trial result
+
+What helped you distinguish a denied request from a missing outcome? [Open the optional feedback form](https://github.com/manpreet712/caiaf-toolkit/issues/new?template=trial.yml) to report a result, a disagreement or a blocker. An unchanged decision is useful too.
+
+GitHub issues are public. Keep real records private and use synthetic examples for any reproduction. The form distinguishes a practice run from first or repeat use on your own inputs.
+
 ## Project
 
 Manpreet Singh Sachdeva, independent researcher. This is an independent research tool. The project makes no claim of third-party adoption, certification or endorsement. AI tools assisted implementation, analysis, verification and documentation.
 
-[Apache-2.0](LICENSE) · [Citation](CITATION.cff) · [Release notes](CHANGELOG.md) · [Feedback](CONTRIBUTING.md)
+[Apache-2.0](LICENSE) · [Citation](CITATION.cff) · [Release notes](CHANGELOG.md) · [Contributing](CONTRIBUTING.md)

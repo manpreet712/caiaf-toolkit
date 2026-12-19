@@ -23,3 +23,5 @@ jobs:
         run: python3 -B -m unittest -v
       - name: Recount examples
         run: python3 -I -B caiaf.py
+      - name: Review six synthetic gateway spans with independent backend observations
+        run: python3 -I -B examples/otel/review.py examples/join/plan.csv examples/otel/gateway.json examples/join/complete.csv --json

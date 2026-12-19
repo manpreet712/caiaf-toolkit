@@ -8,6 +8,8 @@ In the lab, compare two synthetic permission changes. A gateway denial appears i
 
 This offline toolkit tests a specific policy. Every participant must still have permission for the same named read when the gateway checks it. It scores both the gateway decision and the observed read. If your system deliberately authorizes a fixed task for its lifetime, a difference can be the intended behavior. Record that policy choice before interpreting the results.
 
+**[Review a sanitized OpenTelemetry trace](examples/otel/README.md)** from a source checkout. Keep six synthetic gateway spans fixed and vary the backend evidence to see a match, a difference and an incomplete review.
+
 ## Try the GitHub Action
 
 [CAIAF Delegated Read Review](https://github.com/marketplace/actions/caiaf-delegated-read-review) compares a plan with separate gateway and backend summaries. Try this pinned step in a Linux job with `permissions: {}`. The bundled cases need no checkout, credentials or cluster.

@@ -12,7 +12,9 @@ body:
     id: context
     attributes:
       label: What did you try?
+      default: 0
       options:
+        - Context not specified
         - A supplied example
         - An interactive lab or demo
         - My own synthetic example
@@ -31,7 +33,9 @@ body:
     id: decision
     attributes:
       label: How did the result affect your decision?
+      default: 0
       options:
+        - No decision reported
         - I kept my original decision
         - I changed my decision
         - I need more evidence

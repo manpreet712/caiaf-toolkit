@@ -8,7 +8,10 @@ import sys
 from time import perf_counter
 from xml.etree import ElementTree as ET
 
-import caiaf
+if __package__:
+    from . import caiaf
+else:
+    import caiaf
 
 
 PLAN_FIELDS = "cycle resource position participants".split()

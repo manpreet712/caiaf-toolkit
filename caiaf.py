@@ -28,6 +28,11 @@ def rows(path, header):
             yield row
 
 
+def expected_grants(size, position, phase):
+    bit = "0" if phase == "absent" else "1"
+    return "1" * (position - 1) + bit + "1" * (size - position)
+
+
 def audit(records):
     """Evaluate complete, ordered cycles. The recorded read is an independent input."""
     cycles = defaultdict(list)
@@ -50,7 +55,7 @@ def audit(records):
             require((row["resource"], row["position"]) == (first["resource"], first["position"]),
                     f"{tag}: resource or position changed")
             missing = phase == "absent"
-            expected_bits = "1" * (pos - 1) + ("0" if missing else "1") + "1" * (n - pos)
+            expected_bits = expected_grants(n, pos, phase)
             require(row["grants"] == expected_bits, f"{tag}: inconsistent grants")
             decision = row["decision"]
             require(decision in ("allow", "deny", "error") and row["read"] in ("0", "1"),
@@ -140,9 +145,13 @@ def main():
     return 1 if report["differences"] else 0
 
 
-if __name__ == "__main__":
+def cli():
     try:
-        sys.exit(main())
-    except (ValueError, csv.Error, OSError) as exc:
-        print(f"Invalid input: {exc}", file=sys.stderr)
-        sys.exit(2)
+        return main()
+    except (ValueError, csv.Error, OSError):
+        print("Invalid input. Check the observation file, columns and ordered phases.", file=sys.stderr)
+        return 2
+
+
+if __name__ == "__main__":
+    sys.exit(cli())

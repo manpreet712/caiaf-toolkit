@@ -8,6 +8,18 @@ In the lab, compare two synthetic permission changes. A gateway denial appears i
 
 This offline toolkit tests a specific policy. Every participant must still have permission for the same named read when the gateway checks it. It scores both the gateway decision and the observed read. If your system deliberately authorizes a fixed task for its lifetime, a difference can be the intended behavior. Record that policy choice before interpreting the results.
 
+## Try the installed adapter
+
+In a virtual environment with Python 3.11 or newer, install the release wheel directly from GitHub. These commands run synthetic comparisons without a checkout.
+
+```sh
+python3 -m pip install --no-deps https://github.com/manpreet712/caiaf-toolkit/releases/download/v1.1.0/caiaf_toolkit-1.1.0-py3-none-any.whl
+caiaf-join --demo complete
+caiaf-join --demo gap
+```
+
+The first comparison matches both planned cycles. The second returns exit 2 because the backend outcome of one denied request is unknown. [Compare all three outcomes](examples/join/README.md) or use your own sanitized exports.
+
 ## Run a three-step check
 
 Use Python 3.11 or newer from the repository root. The scripts use the standard library. No credentials, Kubernetes cluster or network connection are needed.
@@ -30,6 +42,30 @@ The [first example](examples/one-cycle.csv) changes the second participant's per
 The first command reports one cycle, three decisions, two observed reads and zero differences. To see how a mismatch appears, make a local copy of the example and change the middle row's last field from 0 to 1. The checker reports a read after denial and exits with status 1.
 
 **[Check a planned set of cycles in GitLab CI or Jenkins](examples/ci/README.md)**. Catch an entire missing cycle even when every remaining observation matches the rule.
+
+## Compare separate gateway and backend exports
+
+If your team already records decisions and outcomes separately, [try the three synthetic comparisons](examples/join/README.md) before using your own sanitized summaries. The same denial produces three results depending on whether the backend confirms no read, reports a read or lacks evidence.
+
+```sh
+python3 -B join_records.py --demo complete
+python3 -B join_records.py examples/join/plan.csv examples/join/gateway.csv examples/join/complete.csv --json
+```
+
+Both commands check two planned cycles. Missing or unknown outcomes prevent a pass. Use `--junit` with a new XML path for CI. The adapter emits aggregate counts and keeps the joined records in memory.
+
+## Install from source
+
+From the repository root with Python 3.11 or later in a virtual environment, run
+
+```sh
+python3 -m pip install .
+caiaf --json
+caiaf-join --demo complete
+caiaf-review examples/ci/plan.csv examples/one-cycle.csv --junit review.xml
+```
+
+Installation from source may fetch build tools. The commands use only the standard library at runtime. The first two commands after installation work from any directory. The review example uses paths from the checkout and needs an unused XML filename.
 
 ## Verify a signed read offline
 

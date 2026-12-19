@@ -1,0 +1,3 @@
+include LICENSE NOTICE CITATION.cff CHANGELOG.md CONTRIBUTING.md GUIDE.md
+include caiaf.py review_ci.py join_records.py test*.py
+recursive-include examples *.csv *.mjs *.md *.json

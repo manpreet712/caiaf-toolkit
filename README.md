@@ -29,6 +29,8 @@ The [first example](examples/one-cycle.csv) changes the second participant's per
 
 The first command reports one cycle, three decisions, two observed reads and zero differences. To see how a mismatch appears, make a local copy of the example and change the middle row's last field from 0 to 1. The checker reports a read after denial and exits with status 1.
 
+**[Check a planned set of cycles in GitLab CI or Jenkins](examples/ci/README.md)**. Catch an entire missing cycle even when every remaining observation matches the rule.
+
 ## Verify a signed read offline
 
 Which claims can you still verify if a handoff receipt or a backend record goes missing? The optional [signed handoff example](examples/r3/README.md) checks the gateway decision, observed read and delegation history separately. Run `node examples/r3/check.mjs` with Node.js 22 or 24. The Python checks above run independently.
